@@ -1,0 +1,25 @@
+name: Release Workflow Agenda
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Exibir informações do commit e tag
+        run: |
+          echo "Executando workflow de release..."
+          echo "Tag atual: ${{ github.ref_name }}"
+          echo "Autor: ${{ github.actor }}"
